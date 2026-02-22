@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binance Profile Monitor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L6.5 7.5L8.62 9.62L12 6.24L15.38 9.62L17.5 7.5L12 2Z" fill="#F0B90B"/>
+          <path d="M2 12L4.12 9.88L6.24 12L4.12 14.12L2 12Z" fill="#F0B90B"/>
+          <path d="M6.5 16.5L12 22L17.5 16.5L15.38 14.38L12 17.76L8.62 14.38L6.5 16.5Z" fill="#F0B90B"/>
+          <path d="M17.76 12L19.88 9.88L22 12L19.88 14.12L17.76 12Z" fill="#F0B90B"/>
+          <path d="M14.12 12L12 9.88L9.88 12L12 14.12L14.12 12Z" fill="#F0B90B"/>
+        </svg>
+        <h1>Profile Monitor</h1>
+      </div>
+      <span class="badge">v2</span>
+    </header>
+
+    <!-- Toggle Section -->
+    <div class="toggle-section">
+      <div class="toggle-info">
+        <span class="toggle-label">Giám sát ngầm</span>
+        <span id="toggle-status-text" class="toggle-status">Đang tắt</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="monitor-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Status indicator -->
+    <div id="status-bar" class="status-bar status-idle">
+      <span class="status-dot"></span>
+      <span id="status-text">Chưa bật giám sát</span>
+    </div>
+
+    <!-- Scenario A: Data Found -->
+    <div id="scenario-a" class="data-section hidden">
+      <div class="field-group">
+        <label class="field-label">Tên người dùng</label>
+        <div class="field-value" id="username-display">—</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">User ID</label>
+        <div class="field-value field-value-mono" id="userid-display">—</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Trọng số (Weight)</label>
+        <input
+          type="number"
+          id="weight-input"
+          class="weight-input"
+          placeholder="Nhập trọng số..."
+          min="0"
+          step="1"
+          value=""
+        />
+      </div>
+    </div>
+
+    <!-- Scenario B: No Data -->
+    <div id="scenario-b" class="info-section hidden">
+      <div class="info-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13zM9.25 6h1.5v1.5h-1.5V6zm0 3h1.5v5h-1.5V9z"/>
+        </svg>
+      </div>
+      <p class="info-text">Đang lắng nghe dữ liệu...<br>Hãy tải lại trang <strong>Binance Profile</strong> để bắt UserID.</p>
+    </div>
+
+    <!-- Actions -->
+    <div id="actions-section" class="actions hidden">
+      <button id="generate-btn" class="btn btn-primary" disabled>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M2 3h12v1H2V3zm0 4h12v1H2V7zm0 4h8v1H2v-1z"/>
+        </svg>
+        Tạo YAML
+      </button>
+      <button id="copy-btn" class="btn btn-secondary" disabled>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M4 2a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2V2zm2-1a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V2a1 1 0 00-1-1H6zM2 5a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1v-1h1v1a2 2 0 01-2 2H2a2 2 0 01-2-2V6a2 2 0 012-2h1v1H2z"/>
+        </svg>
+        Sao chép
+      </button>
+    </div>
+
+    <!-- YAML Preview -->
+    <div id="yaml-preview-section" class="yaml-section hidden">
+      <label class="field-label">Kết quả YAML</label>
+      <pre id="yaml-output" class="yaml-output"></pre>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 0a8 8 0 100 16A8 8 0 008 0zm3.78 5.28l-4.5 5.5a.75.75 0 01-1.12.02l-2.5-2.5a.75.75 0 111.06-1.06l1.94 1.94 3.97-4.86a.75.75 0 111.15.96z"/>
+      </svg>
+      <span id="toast-message">Đã sao chép vào clipboard!</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
